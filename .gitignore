@@ -1,0 +1,10 @@
+node_modules
+dist
+.env
+.env.local
+coverage
+*.log
+*.tsbuildinfo
+.netlify
+.vercel
+.DS_Store

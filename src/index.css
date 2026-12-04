@@ -1,0 +1,67 @@
+@import 'leaflet/dist/leaflet.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --jevora-navy: #0A1628;
+    --jevora-lime: #C6F135;
+    --jevora-warm: #FAF9F6;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #FAF9F6;
+    color: #0A1628;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer components {
+  .jevora-card {
+    @apply rounded-2xl border border-warm-200 bg-white shadow-card transition-all duration-200;
+  }
+
+  .jevora-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-lime-500 px-5 py-3 text-sm font-bold text-navy-900 shadow-sm transition-all duration-150 hover:bg-lime-400 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .jevora-btn-navy {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-navy-900 px-5 py-3 text-sm font-semibold text-warm-50 transition-all duration-150 hover:bg-navy-800 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .jevora-btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-navy-900/15 bg-white px-4 py-2.5 text-sm font-semibold text-navy-900 transition-all duration-150 hover:bg-warm-100 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .jevora-input {
+    @apply w-full rounded-xl border border-warm-300 bg-white px-3.5 py-2.5 text-sm text-navy-900 placeholder:text-navy-900/40 focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-lime-500/40;
+  }
+}
+
+.leaflet-container {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  z-index: 1;
+}
+
+@keyframes jevora-kenburns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.06) translate3d(-1%, -0.5%, 0);
+  }
+  100% {
+    transform: scale(1.09) translate3d(1%, 0, 0);
+  }
+}
+
+.animate-jevora-kenburns {
+  animation: jevora-kenburns 9s ease-in-out infinite alternate;
+  will-change: transform;
+}
